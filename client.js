@@ -2,296 +2,515 @@ window.__ModuleLoader__.load({
   id: '@maimu/dsh-billing-dock',
   factory(require) {
     const React = require('react')
-    const h = React.createElement
-    const { useEffect, useRef, useState } = React
-    const NS = 'billing-dock'
-    const runtime = { ctx: null }
-    let styled = false
-    const CSS = ".bd-dock{position:fixed;left:12px;bottom:var(--bd-bottom,86px);width:246px;box-sizing:border-box;padding:11px 13px;border-radius:9px;z-index:3;pointer-events:none;font-family:\"Times New Roman\",\"SimSun\",\"宋体\",serif;font-size:12px;line-height:1.5;letter-spacing:.02em;transition:background .25s ease,border-color .25s ease,color .25s ease,opacity .2s ease,transform .2s ease}.bd-dock[data-collapsed]{opacity:0;transform:translateY(10px);pointer-events:none}\n.bd-dock[data-theme=dark]{background:rgba(6,8,6,.92);border:1px solid rgba(216,250,0,.22);color:rgba(242,242,238,.92);box-shadow:0 10px 26px rgba(0,0,0,.5)}\n.bd-dock[data-theme=light]{background:rgba(255,255,255,.9);border:1px solid rgba(74,123,200,.26);color:#3b6fc4;box-shadow:0 8px 22px rgba(40,70,130,.13);backdrop-filter:blur(6px)}\n.bd-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:6px;font-size:12px;font-weight:700;letter-spacing:.06em;opacity:.9}\n.bd-row{display:flex;align-items:center;justify-content:space-between;gap:8px}\n.bd-k{opacity:.72}\n.bd-v{font-variant-numeric:tabular-nums;font-weight:800}\n.bd-clock{font-variant-numeric:tabular-nums;font-weight:800}\n.bd-dock[data-theme=dark] .bd-clock{color:#63bf8c}\n.bd-dock[data-theme=dark][data-tone=peak] .bd-clock{color:#d8a86a}\n.bd-tag{display:inline-flex;align-items:center;justify-content:center;width:auto;min-width:16px;height:16px;padding:0 4px;margin-right:4px;border-radius:4px;font-size:10px;font-weight:800}\n.bd-dock[data-theme=dark] .bd-tag{background:rgba(216,250,0,.16);color:#d8fa00}\n.bd-dock[data-theme=dark][data-tone=peak] .bd-tag{background:#f0a13a;color:#1a1207}\n.bd-dock[data-theme=light] .bd-tag{background:rgba(74,123,200,.14);color:#3b6fc4}\n.bd-dock[data-theme=light][data-tone=peak] .bd-tag{background:rgba(224,145,54,.18);color:#b4701d}\n.bd-note{margin-top:6px;padding-top:6px;font-size:10.5px;line-height:1.5;opacity:.5;border-top:1px solid currentColor}\n.bd-dock[data-theme=dark] .bd-note{border-top-color:rgba(242,242,238,.08)}\n.bd-dock[data-theme=light] .bd-note{border-top-color:rgba(59,111,196,.16)}\n.bd-dock[data-loading=1]{opacity:.6}.bd-dock[data-theme=light]{background:rgba(250,252,255,.97);border:1px solid rgba(15,35,70,.30);color:#0d1f3c;box-shadow:0 8px 22px rgba(20,40,80,.18);backdrop-filter:blur(6px)}\n.bd-dock[data-theme=light] .bd-head{color:#0d1f3c;opacity:1}\n.bd-dock[data-theme=light] .bd-k{color:#33465f;opacity:1}\n.bd-dock[data-theme=light] .bd-v{color:#0a3f8f;font-weight:800}\n.bd-dock[data-theme=light] .bd-clock{color:#0a6b3d}\n.bd-dock[data-theme=light][data-tone=peak] .bd-clock{color:#a34a00}\n.bd-dock[data-theme=light] .bd-tag{background:rgba(10,63,143,.12);color:#0a3f8f}\n.bd-dock[data-theme=light][data-tone=peak] .bd-tag{background:rgba(163,74,0,.16);color:#8a3f00}\n.bd-dock[data-theme=light] .bd-note{color:#3b4a5f;opacity:1;border-top-color:rgba(15,35,70,.16)}\n.bd-head{display:flex;align-items:center;gap:6px;margin:-1px -2px 5px;padding:1px 2px;pointer-events:auto;cursor:default;user-select:none;border-radius:5px;-webkit-user-select:none}\n.bd-head:hover,.bd-head:focus-visible{opacity:1;outline:none}\n.bd-title{margin-right:auto;white-space:nowrap}\n.bd-fold-val{flex:none;font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap;opacity:.95}\n.bd-fold{flex:none;display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;margin:-2px -3px -2px 4px;padding:0;border:0;border-radius:4px;background:transparent;color:inherit;opacity:.62;pointer-events:auto;cursor:pointer;transition:background .16s ease,opacity .16s ease}\n.bd-fold::before{content:'';display:block;width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid currentColor;transition:transform .18s ease}\n.bd-fold[data-next=\"edge\"]::before{transform:rotate(-90deg)}\n.bd-dock[data-menu=\"1\"]{overflow:visible}\n.bd-menu{position:absolute;right:0;bottom:calc(100% + 6px);min-width:108px;padding:4px;border-radius:9px;background:rgba(6,8,6,.97);border:1px solid rgba(216,250,0,.22);box-shadow:0 10px 24px rgba(0,0,0,.45);display:flex;flex-direction:column;gap:1px;pointer-events:auto}\n.bd-dock[data-theme=light] .bd-menu{background:rgba(250,252,255,.99);border-color:rgba(15,35,70,.22);box-shadow:0 10px 24px rgba(20,40,80,.2)}\n.bd-menu-item{border:0;background:transparent;color:inherit;font:inherit;font-size:11px;text-align:left;padding:5px 9px;border-radius:6px;cursor:pointer;white-space:nowrap;pointer-events:auto}\n.bd-menu-item:hover{background:rgba(128,128,128,.22)}\n.bd-menu-item[data-active=\"true\"]{background:rgba(128,128,128,.32);font-weight:700}\n.bd-fold:hover{opacity:1;background:rgba(128,128,128,.22)}\n\n.bd-dock[data-mode=\"full\"]{pointer-events:auto;cursor:grab}\n.bd-dock[data-dragging=\"1\"]{transition:none;cursor:grabbing}\n.bd-dock[data-shape=\"pill\"]{width:auto;max-width:none;padding:6px 10px;border-radius:9px;min-height:0;display:flex;align-items:center;justify-content:center;cursor:grab}\n.bd-edge-pill{font-size:11px;font-weight:700;white-space:nowrap;letter-spacing:.02em;font-variant-numeric:tabular-nums}.bd-dock{user-select:none;-webkit-user-select:none}\n.bd-dock{z-index:9990;overflow:hidden;transition:max-width .22s ease,left .22s ease,border-radius .22s ease,padding .22s ease,background .25s ease,border-color .25s ease,color .25s ease,opacity .2s ease,transform .2s ease}\n.bd-body{max-height:160px;opacity:1;transition:max-height .22s ease,opacity .16s ease;overflow:hidden}\n.bd-dock[data-mode=\"mini\"]{width:132px;max-width:none;padding:6px 9px;pointer-events:auto;cursor:pointer;overflow:hidden}\n.bd-dock[data-mode=\"mini\"] .bd-head{margin-bottom:0}\n.bd-dock[data-mode=\"mini\"] .bd-body{display:none}\n.bd-dock[data-mode=\"mini\"] .bd-title{display:none}\n.bd-dock[data-mode=\"full\"] .bd-edge,.bd-dock[data-mode=\"mini\"] .bd-edge{display:none}\n.bd-dock[data-mode=\"edge\"]{left:0;max-width:26px;min-height:66px;padding:9px 0;border-radius:0 8px 8px 0;pointer-events:auto;cursor:pointer;display:flex;align-items:center;justify-content:center}\n.bd-dock[data-mode=\"edge\"] .bd-head{display:none}\n.bd-dock[data-mode=\"edge\"] .bd-body{display:none}\n.bd-dock[data-mode=\"edge\"] .bd-edge{writing-mode:horizontal-tb;text-orientation:mixed;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:7px;font-size:11px;letter-spacing:.04em}\n.bd-dock[data-mode=\"edge\"] .bd-edge-val{writing-mode:horizontal-tb;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;font-size:10px;font-weight:700;line-height:1.15;letter-spacing:0}\n.bd-dock[data-mode=\"edge\"] .bd-edge-svg{display:block;font-family:inherit;font-variant-numeric:tabular-nums}\n.bd-edge-open{writing-mode:horizontal-tb;display:block;width:0;height:0;border-top:4px solid transparent;border-bottom:4px solid transparent;border-left:5px solid currentColor;opacity:.62}\n.bd-dock[data-mode=\"mini\"] .bd-k{flex:none;white-space:nowrap;padding:0;background:none;font-size:11px;line-height:14px;font-weight:700;opacity:1}\n\n\n.bd-dock[data-mode=\"full\"]{max-width:246px}\n.bd-head{max-height:40px;transition:max-height .2s ease,opacity .2s ease}\n.bd-dock[data-mode=\"edge\"][data-shape=\"pill\"]{width:max-content;max-width:none;min-height:0;padding:6px 10px;border-radius:9px;display:flex;align-items:center;justify-content:center;cursor:grab}.bd-tone{font-weight:800;opacity:1;letter-spacing:.02em}.bd-num{font-weight:900;-webkit-text-stroke:.2px currentColor}.bd-dock[data-theme=light] .bd-tone{color:#0a6b3d}.bd-dock[data-theme=light][data-tone=peak] .bd-tone{color:#a34a00}.bd-dock[data-theme=dark] .bd-tone{color:#63bf8c}.bd-dock[data-theme=dark][data-tone=peak] .bd-tone{color:#d8a86a}.bd-dock[data-theme=light] .bd-num{color:#0a3f8f}.bd-dock[data-theme=dark] .bd-num{color:rgba(242,242,238,.92)}"
-
-    function ensureStyle() {
-      // 复用一个可能残留的旧 <style>：直接覆盖内容，避免旧样式（例如 HMR 前注入的）
-      // 与新样式同时存在时按文档顺序抢占，导致布局错乱。
-      try {
-        const existing = document.querySelector('style[data-plugin="' + NS + '"]')
-        if (existing) {
-          if (existing.textContent !== CSS) existing.textContent = CSS
-          styled = true
-          return
-        }
-      } catch (e) {}
-      if (styled) return
-      styled = true
-      try {
-        const style = document.createElement('style')
-        style.setAttribute('data-plugin', NS)
-        style.textContent = CSS
-        document.head.appendChild(style)
-      } catch (e) {}
-    }
-
-    /* 跟随宿主主题：优先 ctx.theme.getTheme()，退回 <html> 属性 / class / prefers-color-scheme */
-    function isLight() {
-      try {
-        const theme = runtime.ctx && runtime.ctx.theme
-        const t = theme && typeof theme.getTheme === 'function' ? theme.getTheme() : null
-        const v = typeof t === 'string' ? t : t && (t.scheme || t.name || t.mode)
-        if (v === 'light') return true
-        if (v === 'dark') return false
-      } catch (e) {}
-      try {
-        const root = document.documentElement
-        const attr = String(root.getAttribute('data-theme') || root.getAttribute('data-color-scheme') || '').toLowerCase()
-        if (attr.indexOf('light') >= 0) return true
-        if (attr.indexOf('dark') >= 0) return false
-        const cls = String(root.className || '').toLowerCase()
-        if (cls.indexOf('light') >= 0) return true
-        if (cls.indexOf('dark') >= 0) return false
-        return !window.matchMedia('(prefers-color-scheme: dark)').matches
-      } catch (e) { return false }
-    }
-
-    function yuan(value) {
-      if (!Number.isFinite(value)) return '—'
-      if (value === 0) return '¥0'
-      if (value < 0.01) return '¥' + value.toFixed(4)
-      if (value < 10) return '¥' + value.toFixed(3).replace(/0+$/, '')
-      return '¥' + value.toFixed(2)
-    }
-
+    const { createElement: h, useState, useEffect, useRef, useContext, useLayoutEffect } = React
+    const Text = React.createContext(null)
+    const defaults = { low: 10, activeLimit: 1, dailyLimit: 0, usdRate: 7.2, overrides: {} }
+    const NS = 'billing-dock:'
+    const count = n => Number(n).toLocaleString('en-US')
+    const tokens = b => b.hit + b.miss + b.out
+    const stamp = time => new Date(time + 28800000).toISOString().slice(5, 16).replace('T', ' ')
+    const amount = n => !Number.isFinite(n) ? '—' : n > 0 && n < 0.0001 ? '<¥0.0001' :
+      '¥' + n.toFixed(n > 0 && n < 0.01 ? 4 : 2)
+    const cost = b => !b ? '—' : !b.calls ? '¥0.00' : b.metered ? amount(b.cost) : '—'
+    const hitRate = b => b && b.hit + b.miss ? (100 * b.hit / (b.hit + b.miss)).toFixed(1) + '%' : '—'
     function clock(ms) {
-      const total = Math.max(0, Math.floor(ms / 1000))
-      const hh = String(Math.floor(total / 3600)).padStart(2, '0')
-      const mm = String(Math.floor((total % 3600) / 60)).padStart(2, '0')
-      const ss = String(total % 60).padStart(2, '0')
-      return hh + ':' + mm + ':' + ss
+      const s = Math.max(0, Math.ceil(ms / 1000))
+      return [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60].map(n => String(n).padStart(2, '0')).join(':')
     }
-
-    async function readBalance() {
-      const ctx = runtime.ctx
-      if (!ctx) return null
-      let account = null
-      try { account = (ctx.remote && ctx.remote.account) || null } catch (e) { return null }
-      if (!account || typeof account.getBalance !== 'function') return null
-      try {
-        const res = await account.getBalance({
-          version: '0.2.1-rc.2',
-          locale: navigator.language || 'zh-CN',
-          timezoneOffsetSeconds: -new Date().getTimezoneOffset() * 60,
-        })
-        if (!res || !res.ok) return null
-        const raw = res.value
-        const pick = (list) => (Array.isArray(list) ? list.filter((it) => it && Number.isFinite(Number(it.balance))) : [])
-        let wallets = pick(raw)
-        if (!wallets.length && raw && !Array.isArray(raw)) {
-          wallets = pick(raw.wallets)
-          if (!wallets.length) wallets = pick(raw.value)
-          if (!wallets.length) wallets = pick(raw.bonusWallets)
+    function load(key, fallback) {
+      try { return JSON.parse(localStorage.getItem(NS + key)) ?? fallback } catch { return fallback }
+    }
+    function save(key, value) {
+      try { localStorage.setItem(NS + key, JSON.stringify(value)); return true } catch { return false }
+    }
+    function button(label, action, props = {}) {
+      return h('button', { type: 'button', onClick: action, ...props }, label)
+    }
+    function row(label, value, props = {}) {
+      return h('div', { className: 'bd-row', ...props }, h('span', null, label), h('strong', null, value))
+    }
+    function facts(...values) {
+      return h('div', { className: 'bd-detail-line' }, ...values.map((v, i) => h('span', { key: i }, v)))
+    }
+    function savingHint(t) {
+      return t('把缓存读取按普通输入单价重算后，与当前估算的差额。仅计算按量请求。',
+        'Difference if cache reads were charged as ordinary input. Metered requests only.')
+    }
+    function labelCost(b, t) {
+      if (b?.calls && !b.metered) {
+        if (b.plan === b.calls) return t('订阅', 'Plan')
+        if (b.unknown === b.calls) return t('未计价', 'Unpriced')
+        return t('订阅及未计价', 'Plan / unpriced')
+      }
+      return cost(b) + (b?.plan || b?.unknown ? ' *' : '')
+    }
+    function kindLabel(kind, t) {
+      return kind === 'plan' ? t('订阅', 'Plan') : kind === 'unknown' ? t('未计价', 'Unpriced') : t('按量', 'Metered')
+    }
+    function walletValue(reply) {
+      const raw = reply?.ok ? reply.value : null
+      const wallets = Array.isArray(raw) ? raw : raw?.value ?? raw?.wallets
+      if (!Array.isArray(wallets)) return null
+      const sum = list => {
+        const values = list.filter(w => w?.currency === 'CNY' && w.balance != null && w.balance !== '' && Number.isFinite(Number(w.balance)))
+        return values.length ? values.reduce((a, w) => a + Number(w.balance), 0) : null
+      }
+      // Recharge and promotional wallets have different restrictions. Forecast from recharge only.
+      const balance = sum(wallets)
+      return balance === null ? null : { balance, bonus: Array.isArray(raw.bonusWallets) ? sum(raw.bonusWallets) : null }
+    }
+    function useWallet(ctx, refresh) {
+      const [wallet, setWallet] = useState(null)
+      useEffect(() => {
+        let alive = true, timer, busy = false
+        async function poll() {
+          if (!alive || busy || document.hidden) return
+          clearTimeout(timer)
+          busy = true
+          let value = null
+          try {
+            const reply = await ctx.remote.account.getBalance({
+              version: '0.3.0-rc.2', locale: ctx.locale.getLocale().active,
+              timezoneOffsetSeconds: -new Date().getTimezoneOffset() * 60,
+            })
+            value = walletValue(reply)
+          } catch {}
+          busy = false
+          if (!alive) return
+          setWallet(value || { failed: true })
+          timer = setTimeout(poll, 20000)
         }
-        if (!wallets.length) return null
-        const cny = wallets.filter((it) => (it.currency || 'CNY') === 'CNY')
-        const use = cny.length ? cny : wallets
-        return { amount: use.reduce((sum, it) => sum + Number(it.balance), 0) }
-      } catch (e) { return null }
+        poll()
+        document.addEventListener('visibilitychange', poll)
+        return () => { alive = false; clearTimeout(timer); document.removeEventListener('visibilitychange', poll) }
+      }, [ctx, refresh])
+      return wallet
     }
 
-    async function readUsage() {
-      try {
-        const res = await fetch('/billing/usage', { cache: 'no-store' })
-        if (!res.ok) return null
-        return await res.json()
-      } catch (e) { return null }
+    function useReport(session, running, settings, since, refresh) {
+      const [state, setState] = useState({})
+      const { overrides, usdRate } = settings
+      useEffect(() => {
+        let timer, controller, alive = true, busy = false
+        async function poll() {
+          if (!alive || busy || document.hidden) return
+          clearTimeout(timer)
+          busy = true
+          controller = new AbortController()
+          const timeout = setTimeout(() => controller.abort(), 50000)
+          let report
+          try {
+            const resp = await fetch('/billing/usage', {
+              method: 'POST', cache: 'no-store', signal: controller.signal,
+              headers: { 'content-type': 'application/json' },
+              body: JSON.stringify({ session, since, overrides, usdRate }),
+            })
+            if (!resp.ok) throw new Error('unavailable')
+            const data = await resp.json()
+            if (data?.version !== 2 || !data.ok) throw new Error('incompatible')
+            report = data
+          } catch {} finally { clearTimeout(timeout); busy = false }
+          if (!alive) return
+          setState(last => ({ session, overrides, usdRate, failed: !report,
+            report: report || (last.session === session && last.overrides === overrides && last.usdRate === usdRate ? last.report : null) }))
+          const now = Date.now()
+          const midnight = 86400000 - (now + 28800000) % 86400000
+          const boundary = (report?.peak.nextAt || Infinity) - now
+          timer = setTimeout(poll, Math.max(1000, Math.min(running ? 8000 : 20000, midnight + 200, boundary + 200)))
+        }
+        poll()
+        document.addEventListener('visibilitychange', poll)
+        return () => { alive = false; clearTimeout(timer); controller?.abort(); document.removeEventListener('visibilitychange', poll) }
+      }, [session, running, overrides, usdRate, since, refresh])
+      return state.session === session && state.overrides === overrides && state.usdRate === usdRate ? state : {}
     }
 
-    function Dock() {
-      const [usage, setUsage] = useState(null)
-      const [balance, setBalance] = useState(null)
-      const [tick, setTick] = useState(() => Date.now())
-      const [light, setLight] = useState(() => isLight())
-      const [mode, setMode] = useState(() => {
-        try {
-          const saved = localStorage.getItem('billing-dock:mode')
-          if (saved === 'full' || saved === 'edge') return saved
-          return 'full'
-        } catch (e) { return 'full' }
-      })
-      const dockRef = useRef(null)
-      const dragRef = useRef(null)
-      const [dragging, setDragging] = useState(false)
+    function usePosition(dock, mode) {
       const [pos, setPos] = useState(() => {
-        try {
-          const raw = localStorage.getItem('billing-dock:pos')
-          const p = raw ? JSON.parse(raw) : null
-          return p && Number.isFinite(p.left) && Number.isFinite(p.bottom) ? p : null
-        } catch (e) { return null }
+        const p = load('pos', null)
+        return Number.isFinite(p?.left) && Number.isFinite(p?.bottom) ? p : null
       })
-
-      useEffect(() => {
-        const applyTheme = () => setLight(isLight())
-        applyTheme()
-        let observer = null
-        try {
-          observer = new MutationObserver(applyTheme)
-          observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-theme', 'data-color-scheme', 'style'] })
-        } catch (e) {}
-        let mq = null
-        const onScheme = () => applyTheme()
-        try {
-          mq = window.matchMedia('(prefers-color-scheme: dark)')
-          if (mq.addEventListener) mq.addEventListener('change', onScheme)
-        } catch (e) {}
-        return () => {
-          if (observer) observer.disconnect()
-          try { if (mq && mq.removeEventListener) mq.removeEventListener('change', onScheme) } catch (e) {}
-        };
-      }, []);
-
-      useEffect(() => {
-        try { localStorage.setItem('billing-dock:mode', mode) } catch (e) {}
-      }, [mode]);
-
-      useEffect(() => {
-        try { if (pos) localStorage.setItem('billing-dock:pos', JSON.stringify(pos)) } catch (e) {}
-      }, [pos])
-
-      useEffect(() => {
-        let alive = true
-        const load = async () => {
-          const u = await readUsage()
-          if (alive && u) setUsage(u)
-          const b = await readBalance()
-          if (alive && b) setBalance(b)
-        };
-        load()
-        const slow = window.setInterval(load, 20000)
-        const fast = window.setInterval(() => setTick(Date.now()), 1000)
-        return () => { alive = false; window.clearInterval(slow); window.clearInterval(fast) };
-      }, []);
-
-      useEffect(() => {
-        const root = document.documentElement
-        let timer = null
-        let observer = null
-        const apply = () => {
-          const dock = dockRef.current
-          const foot = document.querySelector('[class*="_footArea"]')
-          if (!dock) return false
-          if (!foot) { dock.dataset.collapsed = '1'; return false }
-          const fr = foot.getBoundingClientRect()
-          if (fr.height <= 0 || fr.width < 200) { dock.dataset.collapsed = '1'; return false }
-          delete dock.dataset.collapsed
-          root.style.setProperty('--bd-bottom', Math.max(8, Math.round(window.innerHeight - fr.top + 6)) + 'px')
-          return true
+      const [collapsed, setCollapsed] = useState(false)
+      const drag = useRef(null)
+      const moved = useRef(false)
+      useLayoutEffect(() => {
+        const el = dock.current
+        // Keep the original sidebar anchor, but never hide the dock permanently if the host layout changes.
+        const foot = document.querySelector('[class*="_footArea"]')
+        const fit = () => {
+          const rect = foot?.getBoundingClientRect()
+          setCollapsed(!!rect && (!rect.height || rect.width < 200))
+          if (rect?.height) el.style.setProperty('--bd-bottom', Math.max(6, window.innerHeight - rect.top + 6) + 'px')
+          const maxLeft = Math.max(0, window.innerWidth - el.offsetWidth)
+          const maxBottom = Math.max(0, window.innerHeight - el.offsetHeight - 40)
+          el.style.setProperty('--bd-max-bottom', maxBottom + 'px')
+          setPos(p => {
+            if (!p) return p
+            const left = Math.min(Math.max(p.left, 0), maxLeft), bottom = Math.min(Math.max(p.bottom, 0), maxBottom)
+            return p.left === left && p.bottom === bottom ? p : { left, bottom }
+          })
         }
-        apply()
-        const onResize = () => {
-          if (timer) return
-          timer = window.setTimeout(() => { timer = null; try { apply() } catch (e) {} }, 120)
+        const observer = new ResizeObserver(fit)
+        observer.observe(el)
+        if (foot) observer.observe(foot)
+        window.addEventListener('resize', fit)
+        fit()
+        return () => { observer.disconnect(); window.removeEventListener('resize', fit) }
+      }, [mode])
+      const handlers = {
+        onPointerDown(e) {
+          moved.current = false
+          if (e.button !== 0 || !e.isPrimary || e.target.closest('[data-action]')) return
+          const r = e.currentTarget.getBoundingClientRect()
+          drag.current = { x: e.clientX, y: e.clientY, left: r.left, bottom: window.innerHeight - r.bottom }
+          const handle = e.target.closest('button') || e.currentTarget
+          handle.setPointerCapture(e.pointerId)
+        },
+        onPointerMove(e) {
+          const d = drag.current
+          if (!d || !e.isPrimary) return
+          const dx = e.clientX - d.x, dy = e.clientY - d.y
+          if (!moved.current && Math.abs(dx) + Math.abs(dy) < 4) return
+          moved.current = true
+          const el = dock.current
+          const left = Math.max(0, Math.min(d.left + dx, window.innerWidth - el.offsetWidth))
+          const bottom = Math.max(0, Math.min(d.bottom - dy, window.innerHeight - el.offsetHeight - 40))
+          d.pos = { left: Math.round(left), bottom: Math.round(bottom) }
+          setPos(d.pos)
+        },
+        onLostPointerCapture() {
+          if (drag.current?.pos) save('pos', drag.current.pos)
+          drag.current = null
+        },
+        onClickCapture(e) {
+          if (moved.current && e.detail) { e.preventDefault(); e.stopPropagation(); moved.current = false }
+        },
+      }
+      return { pos, collapsed, handlers }
+    }
+
+    function SwitchClock({ peak }) {
+      const t = useContext(Text)
+      const [now, setNow] = useState(Date.now)
+      useEffect(() => {
+        const timer = setInterval(() => setNow(Date.now()), 1000)
+        return () => clearInterval(timer)
+      }, [])
+      if (!peak) return null
+      return row(peak.offPeak ? t('距峰时', 'Until peak') : t('距谷时', 'Until off-peak'),
+        peak.nextAt > now ? clock(peak.nextAt - now) : t('更新中', 'Updating'), { className: 'bd-row bd-switch' })
+    }
+
+    function Table({ headings, rows, empty }) {
+      const t = useContext(Text)
+      if (!rows.length) return h('p', { className: 'bd-muted' }, empty || t('暂无用量记录', 'No usage recorded'))
+      return h('div', { className: 'bd-scroll' }, h('table', null,
+        h('thead', null, h('tr', null, ...headings.map((title, i) => h('th', { key: i, scope: 'col' }, title)))),
+        h('tbody', null, ...rows.map((cells, i) => h('tr', { key: i }, ...cells.map((cell, j) => h('td', { key: j }, cell)))))))
+    }
+
+    function UsageTable({ first, items, name, total }) {
+      const t = useContext(Text)
+      return h(Table, {
+        headings: [first, t('请求', 'Calls'), 'Tokens', t('命中率', 'Hit rate'), t('估算费用', 'Est. cost')],
+        rows: items.map(b => [name(b), count(b.calls), count(tokens(b)), hitRate(b),
+          h('span', null, labelCost(b, t), total > 0 && b.metered > 0 ? h('small', null, (b.cost * 100 / total).toFixed(1) + '%') : null)]),
+      })
+    }
+
+    function modelName(b, t) {
+      return h('span', null, b.model || t('未知模型', 'Unknown model'),
+        h('small', null, (b.provider || t('未知来源', 'Unknown provider')) + ' · ' + kindLabel(b.kind, t)))
+    }
+
+    function Summary({ bucket: b }) {
+      const t = useContext(Text)
+      if (!b) return h('p', null, t('当前未选择已记录用量的会话', 'No recorded session selected'))
+      return h('div', { className: 'bd-metrics' },
+        row(t('按量估算', 'Est. cost'), labelCost(b, t)),
+        row(t('请求次数', 'Requests'), count(b.calls)),
+        row(t('缓存命中率', 'Cache hit rate'), hitRate(b)),
+        row(t('缓存预计节省', 'Cache savings'), b.metered ? amount(b.saved) : '—', { title: savingHint(t) }))
+    }
+
+    function Trend({ data }) {
+      const t = useContext(Text)
+      const [length, setLength] = useState(7)
+      const [metric, setMetric] = useState('cost')
+      const [date, setDate] = useState('')
+      const days = data.days.slice(-length)
+      const period = length === 7 ? data.week : data.month
+      const top = Math.max(...days.map(d => d[metric]))
+      const focus = days.find(d => d.date === date) || days[days.length - 1]
+      const value = d => metric === 'cost' ? labelCost(d, t) : count(d.calls)
+      return h(React.Fragment, null,
+        h('div', { className: 'bd-between' },
+          h('h3', null, t('本机所有项目', 'All local projects')),
+          h('div', { className: 'bd-segment' }, ...[7, 30].map(n => button(n + t(' 天', ' days'), () => setLength(n), { key: n, 'aria-pressed': length === n })))),
+        h(Summary, { bucket: period.total }),
+        h('div', { className: 'bd-chart' },
+          h('div', { className: 'bd-between' },
+            h('b', null, focus.date, '  ·  ', value(focus)),
+            h('div', { className: 'bd-segment' }, ...['cost', 'calls'].map(m => button(m === 'cost' ? t('费用', 'Cost') : t('请求', 'Calls'),
+              () => setMetric(m), { key: m, 'aria-pressed': metric === m })))),
+          h('div', { className: 'bd-bars' }, ...days.map(d => button(
+            h('span', { style: { height: (top ? d[metric] / top * 100 : 0) + '%' } }),
+            () => setDate(d.date), { key: d.date, title: d.date + ' · ' + value(d), 'aria-label': d.date + ' · ' + value(d),
+              'aria-pressed': focus === d, onPointerEnter: () => setDate(d.date), onFocus: () => setDate(d.date) }))),
+          h('div', { className: 'bd-between bd-muted' }, days[0].date, h('span', null, days[days.length - 1].date)),
+          facts(
+            t('按量 ', 'Metered ') + count(focus.metered), t('订阅 ', 'Plan ') + count(focus.plan),
+            t('未计价 ', 'Unpriced ') + count(focus.unknown), 'Tokens ' + count(tokens(focus)))),
+        h('h3', null, t('模型分布', 'Model mix')),
+        h(UsageTable, { first: t('模型与来源', 'Model / provider'), items: period.models, name: b => modelName(b, t), total: period.total.cost }),
+        h('h3', null, t('项目开销', 'Projects')),
+        h(UsageTable, { first: t('项目', 'Project'), items: period.projects, name: b => b.name, total: period.total.cost }))
+    }
+
+    function SessionView({ data }) {
+      const t = useContext(Text)
+      const b = data.session
+      if (!b) return h(Summary, { bucket: null })
+      return h(React.Fragment, null,
+        h('h3', null, t('本会话 · 不含子智能体', 'This session · excluding subagents')),
+        h(Summary, { bucket: b }),
+        facts(
+          t('缓存读取 ', 'Cached ') + count(b.hit), t('其他输入 ', 'Other input ') + count(b.miss), t('输出 ', 'Output ') + count(b.out)),
+        h('div', { className: 'bd-facts' },
+          row(t('本轮全部请求', 'Current turn'), labelCost(data.turn, t)),
+          row(t('最近一次请求', 'Last request'), labelCost(data.last, t)),
+          row(t('本次活跃', 'Since opening'), labelCost(data.active, t)),
+          row(t('最近其他会话', 'Last other session'), labelCost(data.previous, t))),
+        h('p', { className: 'bd-muted' }, savingHint(t)),
+        h('h3', null, t('按模型计费', 'Session models')),
+        h(UsageTable, { first: t('模型与来源', 'Model / provider'), items: data.sessionModels, name: m => modelName(m, t) }),
+        h('h3', null, t('最近 30 轮', 'Last 30 turns')),
+        h(UsageTable, { first: t('轮次 · 北京时间', 'Turn · UTC+8'), items: data.turns, name: d => '#' + d.turn + ' · ' + stamp(d.time) }))
+    }
+
+    function TeamView({ data }) {
+      const t = useContext(Text)
+      if (!data.session) return h(Summary, { bucket: null })
+      return h(React.Fragment, null,
+        h('h3', null, t('本会话及全部子智能体', 'Session and all subagents')),
+        h(Summary, { bucket: data.team }),
+        h('p', { className: 'bd-muted' }, t('按子会话归属统计。各行仅含该智能体自己的用量，已排除分叉继承的历史。', 'Each row counts only that agent’s own usage. Inherited events from forks are excluded.')),
+        h(UsageTable, { first: t('智能体', 'Agent'), items: data.agents, total: data.team.cost,
+          name: b => b.own ? t('当前主智能体', 'Selected agent') : b.name }),
+        data.agents.length === 1 && h('p', { className: 'bd-muted' }, t('本会话尚无子智能体记录', 'No subagents recorded for this session.')))
+    }
+
+    function Compare({ data }) {
+      const t = useContext(Text)
+      return h(React.Fragment, null,
+        h('h3', null, t('相同用量下的模型成本', 'Model costs at equal usage')),
+        h('p', { className: 'bd-muted' }, t('沿用本会话每笔请求的峰谷时段、缓存读取、其他输入与输出量。包括订阅请求的用量，仅作模拟，实际生成量可能不同。',
+          'Applies each rate to the same session traffic, including plan usage, preserving time of day, cache reads, other input and output. Actual generation may vary.')),
+        h(Table, { headings: [t('参考价目', 'Reference rate'), t('同量估算', 'Est. equivalent')],
+          rows: data.comparisons.map(r => [r.name, amount(r.cost)]) }))
+    }
+
+    function Preferences({ data, settings, onSave, wallet, forecast }) {
+      const t = useContext(Text)
+      const [draft, setDraft] = useState(settings)
+      const [selected, setSelected] = useState('')
+      const [status, setStatus] = useState('')
+      const catalog = data?.catalog || []
+      const route = catalog.find(r => r.key === selected) || catalog[0]
+      const override = draft.overrides[route?.key]
+      const price = override?.rate || route?.base.rate
+      function change(patch) { setStatus(''); setDraft({ ...draft, ...patch }) }
+      function updateRule(rule) {
+        const overrides = { ...draft.overrides }
+        if (rule) overrides[route.key] = rule
+        else delete overrides[route.key]
+        change({ overrides })
+      }
+      function numeric(label, val, update, props = {}) {
+        return h('label', { className: 'bd-field' }, label,
+          h('input', { type: 'number', required: true, min: 0, max: 1e6, step: 'any', value: val,
+            onChange: e => update(e.target.value === '' ? '' : Number(e.target.value)), ...props }))
+      }
+      function saveDraft(event) {
+        event.preventDefault()
+        for (const [key, rule] of Object.entries(draft.overrides)) {
+          if (rule.kind === 'metered' && [...rule.rate.valley, ...rule.rate.peak].some(n => !Number.isFinite(n) || n < 0 || n > 1e6)) {
+            setSelected(key); setStatus(t('请补全这个模型的价格', 'Complete the rates for this model')); return
+          }
         }
-        window.addEventListener('resize', onResize)
-        try {
-          const foot = document.querySelector('[class*="_footArea"]')
-          if (foot && typeof ResizeObserver === 'function') {
-            observer = new ResizeObserver(() => { try { apply() } catch (e) {} })
-            observer.observe(foot)
-          }
-        } catch (e) {}
-        return () => {
-          if (timer) window.clearTimeout(timer)
-          window.removeEventListener('resize', onResize)
-          if (observer) observer.disconnect()
-          root.style.removeProperty('--bd-bottom')
-        };
-      }, []);
+        if (Object.keys(draft.overrides).length > 128 || new TextEncoder().encode(JSON.stringify(draft.overrides)).length > 56000) {
+          setStatus(t('自定义价目过多，请先恢复部分默认值', 'Reset some rates before adding more')); return
+        }
+        if (!save('options', draft)) { setStatus(t('本机保存失败', 'Unable to save locally')); return }
+        onSave(draft)
+        setStatus(t('已保存，按新设置重算', 'Saved and recalculating'))
+      }
+      const fields = (period, label) => h('div', { className: 'bd-price-line', key: period },
+        h('b', null, label), ...[t('输入', 'Input'), t('缓存读', 'Cached'), t('输出', 'Output')].map((field, i) =>
+          numeric(field, price[period][i], value => {
+            const tier = [...price[period]]
+            tier[i] = value
+            updateRule({ kind: 'metered', rate: { ...price, [period]: tier } })
+          }, { key: field, readOnly: !override, 'aria-label': label + ' ' + field })))
+      return h('form', { onSubmit: saveDraft },
+        h('h3', null, t('余额与提醒', 'Balance and alerts')),
+        h('div', { className: 'bd-facts' },
+          row(t('DeepSeek 充值余额', 'DeepSeek recharge'), amount(wallet?.balance)),
+          row(t('赠送余额', 'Bonus'), amount(wallet?.bonus)),
+          row(t('前 7 日账户日均', '7-day account average'), amount(data?.dailyWalletCost)),
+          row(t('预计可用', 'Runway'), forecast)),
+        h('p', { className: 'bd-muted' }, t('续航按本机过去 7 个完整自然日的 DeepSeek 账户估算，排除 API Key、订阅和赠送余额。提醒线填 0 即关闭。',
+          'Runway uses 7 complete days of local DeepSeek account usage, excluding API keys, plans and bonus credit. Set any threshold to 0 to disable it.')),
+        h('div', { className: 'bd-inputs' },
+          numeric(t('低余额 ¥', 'Low balance ¥'), draft.low, low => change({ low })),
+          numeric(t('今日估算 ¥', 'Daily limit ¥'), draft.dailyLimit, dailyLimit => change({ dailyLimit })),
+          numeric(t('本次活跃 ¥', 'Active limit ¥'), draft.activeLimit, activeLimit => change({ activeLimit })),
+          numeric(t('美元汇率', 'CNY per USD'), draft.usdRate, usdRate => change({ usdRate }), { min: 0.0001 })),
+        h('h3', null, t('计费方式与价目', 'Billing and rates')),
+        h('p', { className: 'bd-muted' }, t('仅在当前浏览器保存。修改后会按新价格重算历史估算。本次活跃从电费坞加载时算起。',
+          'Stored in this browser only. Changes reprice historical estimates. The active window starts when the dock loads.')),
+        route && h(React.Fragment, null,
+          h('label', { className: 'bd-field' }, t('服务商 / 模型', 'Provider / model'),
+            h('select', { value: route.key, onChange: e => setSelected(e.target.value) }, ...catalog.map(r =>
+              h('option', { key: r.key, value: r.key }, (r.provider || '—') + ' / ' + (r.model || '—'))))),
+          h('div', { className: 'bd-between' },
+            h('label', { className: 'bd-field' }, t('计费方式', 'Billing mode'),
+              h('select', { value: override?.kind || 'auto', onChange: e => {
+                const kind = e.target.value
+                updateRule(kind === 'auto' ? null : kind === 'metered' ? { kind, rate: price || {
+                  currency: 'CNY', peak: ['', '', ''], valley: ['', '', ''],
+                } } : { kind })
+              } }, h('option', { value: 'auto' }, t('默认 · ', 'Default · ') + kindLabel(route.base.kind, t)),
+              h('option', { value: 'plan' }, t('订阅', 'Plan')),
+              h('option', { value: 'unknown' }, t('未计价', 'Unpriced')),
+              h('option', { value: 'metered' }, t('自定义单价', 'Custom rates')))),
+            override?.kind === 'metered' && h('label', { className: 'bd-field' }, t('套用价目', 'Load rates'),
+              h('select', { value: '', onChange: e => updateRule({ kind: 'metered', rate: data.rates[e.target.value] }) },
+                h('option', { value: '', disabled: true }, t('选择参考模型', 'Reference model')),
+                ...Object.keys(data.rates).map(name => h('option', { key: name, value: name }, name))))),
+          price && (!override || override.kind === 'metered') && h('fieldset', null,
+            h('legend', null, t('每百万 Tokens', 'Per million tokens')),
+            h('select', { 'aria-label': t('币种', 'Currency'), value: price.currency, disabled: !override,
+              onChange: e => updateRule({ kind: 'metered', rate: { ...price, currency: e.target.value } }) },
+            h('option', null, 'CNY'), h('option', null, 'USD')),
+            fields('valley', t('谷时', 'Off-peak')), fields('peak', t('峰时', 'Peak')))),
+        h('div', { className: 'bd-between bd-save' }, h('span', { role: 'status' }, status),
+          h('button', { className: 'bd-primary', type: 'submit' }, t('保存设置', 'Save changes'))))
+    }
 
-      const peak = usage && usage.peak ? usage.peak : null
-      const today = usage && usage.today ? usage.today : null
-      const nextAt = peak && peak.nextAt ? peak.nextAt : 0
-      const left = nextAt ? nextAt - tick : 0
-      const tone = peak && peak.offPeak ? 'valley' : 'peak'
+    function Details(props) {
+      const t = useContext(Text)
+      const { data, refresh, onClose, failed } = props
+      const dialog = useRef(null)
+      const [tab, setTab] = useState(0)
+      const tabs = [t('消费趋势', 'Trends'), t('本会话', 'Session'), t('智能体', 'Agents'), t('模型对比', 'Compare'), t('设置', 'Settings')]
+      useLayoutEffect(() => {
+        const el = dialog.current
+        el.showModal()
+        return () => el.close()
+      }, [])
+      const Page = [Trend, SessionView, TeamView, Compare, Preferences][tab]
+      return h('dialog', { ref: dialog, className: 'bd-dialog', 'aria-label': t('电费详情', 'Billing details'),
+        onCancel: e => { e.preventDefault(); onClose() }, onClick: e => {
+          if (e.target !== dialog.current) return
+          const r = e.target.getBoundingClientRect()
+          if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) onClose()
+        } },
+        h('div', { className: 'bd-between bd-top' }, h('h2', null, t('电费详情', 'Billing details')),
+          h('div', null, button(t('刷新', 'Refresh'), refresh), button('×', onClose, { 'aria-label': t('关闭', 'Close'), className: 'bd-close' }))),
+        h('nav', { 'aria-label': t('查看统计', 'Billing views') }, ...tabs.map((label, i) =>
+          button(label, () => setTab(i), { key: i, 'aria-pressed': tab === i }))),
+        h('div', { className: 'bd-content', key: tab },
+          failed && h('p', { className: 'bd-warn', role: 'status' }, t('统计更新失败，请刷新重试。', 'Unable to update usage. Try refreshing.')),
+          data?.partial && h('p', { className: 'bd-warn' }, t('部分日志尚未读完，金额可能偏低。', 'Some logs are incomplete. Estimates may be low.')),
+          (data || tab === 4) ? h(Page, props) : !failed && h('progress', { 'aria-label': t('正在汇总', 'Loading usage') })),
+        h('footer', null, h('span', null, t('* 本机估算 · 订阅及未计价仅统计用量', '* Local estimates · plans and unpriced calls excluded from cost')),
+          data && h('time', null, stamp(data.now), ' UTC+8')))
+    }
 
-      const nearLeft = !pos || pos.left <= 48
-
-      return h('div', {
-        ref: dockRef,
-        className: 'bd-dock',
-        'data-theme': light ? 'light' : 'dark',
-        'data-tone': tone,
-        'data-loading': (usage || balance) ? '0' : '1',
-        'data-mode': mode,
-        'data-shape': mode === 'edge' ? (nearLeft ? 'strip' : 'pill') : undefined,
-        'data-dragging': dragging ? '1' : '0',
-        style: pos ? { left: pos.left + 'px', bottom: pos.bottom + 'px', right: 'auto' } : undefined,
-        onPointerDown: (e) => {
-          if (e.button !== 0) return
-          const el = dockRef.current
-          if (!el) return
-          const rect = el.getBoundingClientRect()
-          dragRef.current = { startX: e.clientX, startY: e.clientY, offX: e.clientX - rect.left, offY: e.clientY - rect.top, w: rect.width, h: rect.height, moved: false }
-          const move = (ev) => {
-            const d = dragRef.current
-            if (!d) return
-            if (!d.moved && Math.abs(ev.clientX - d.startX) + Math.abs(ev.clientY - d.startY) < 4) return
-            d.moved = true
-            setDragging(true)
-            const left = Math.min(Math.max(0, ev.clientX - d.offX), window.innerWidth - d.w)
-            const top = Math.min(Math.max(0, ev.clientY - d.offY), window.innerHeight - d.h)
-            setPos({ left: Math.round(left), bottom: Math.round(window.innerHeight - top - d.h) })
-          }
-          const up = () => {
-            document.removeEventListener('pointermove', move)
-            document.removeEventListener('pointerup', up)
-            setDragging(false)
-            window.setTimeout(() => { dragRef.current = null }, 0)
-          }
-          document.addEventListener('pointermove', move)
-          document.addEventListener('pointerup', up)
-        },
-        onClick: () => {
-          if (dragRef.current && dragRef.current.moved) return
-          setMode((m) => (m === 'full' ? 'edge' : 'full'))
-        },
-      },
-        h('div', { className: 'bd-head' },
-          h('span', { className: 'bd-title' }, '电费坞'),
-          h('span', { className: 'bd-k bd-tone' }, peak ? (peak.offPeak ? '谷时' : '峰时') : '—')),
-        h('div', { className: 'bd-edge', role: 'button', tabIndex: 0, 'aria-label': '展开电费坞', title: '点击展开电费坞',
-          style: { alignItems: 'center', justifyContent: 'center', writingMode: 'horizontal-tb', width: '100%', boxSizing: 'border-box' },
-          onClick: (e) => { e.stopPropagation(); setMode('full') },
-          onKeyDown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setMode('full') } } },
-          nearLeft
-            ? h('div', { style: { display: 'flex', alignItems: 'center', justifyContent: 'center', width: 26, height: 92, writingMode: 'horizontal-tb', overflow: 'visible' } },
-                h('span', { className: 'bd-tone', style: { display: 'block', transform: 'rotate(90deg)', transformOrigin: 'center center', whiteSpace: 'nowrap', fontSize: 12, fontWeight: 800, lineHeight: '14px', letterSpacing: '.02em', fontVariantNumeric: 'tabular-nums' } },
-                  h('span', { className: 'bd-num' }, yuan(balance && Number.isFinite(balance.amount) ? balance.amount : NaN)),
-                  peak ? ' ' + (peak.offPeak ? '谷时' : '峰时') : ''))
-            : h('span', { className: 'bd-tone', style: { display: 'block', whiteSpace: 'nowrap', fontSize: 13, fontWeight: 800, lineHeight: '18px', letterSpacing: '.02em', fontVariantNumeric: 'tabular-nums' } },
-                h('span', { className: 'bd-num' }, yuan(balance && Number.isFinite(balance.amount) ? balance.amount : NaN)),
-                peak ? ' ' + (peak.offPeak ? '谷时' : '峰时') : '')),
-        h('div', { className: 'bd-body' },
-          h('div', { className: 'bd-row' },
-            h('span', { className: 'bd-k' }, '账户余额'),
-            h('span', { className: 'bd-v' }, balance && Number.isFinite(balance.amount) ? yuan(balance.amount) : '…')),
-          h('div', { className: 'bd-row' },
-            h('span', { className: 'bd-k' }, '今日电费'),
-            h('span', { className: 'bd-v' }, today && Number.isFinite(today.cost) ? yuan(today.cost) : '…')),
-          h('div', { className: 'bd-row' },
-            h('span', { className: 'bd-k' }, peak ? peak.label : '倍率'),
-            h('span', { className: 'bd-v' },
-              peak ? h('span', { className: 'bd-tag' }, peak.offPeak ? '谷时' : '峰时') : null,
-              left ? h('span', { className: 'bd-clock' }, clock(left)) : null)),
-          h('div', { className: 'bd-note' }, peak && peak.window ? peak.window : '工作日 09–12、14–18 十倍电费，其余时段五倍')))
+    function Dock({ ctx, useSessions, useSessionStatus }) {
+      const lang = React.useSyncExternalStore(fn => ctx.locale.subscribe(fn), () => ctx.locale.getLocale().active)
+      const t = React.useMemo(() => (zh, en) => lang.startsWith('zh') ? zh : en, [lang])
+      const session = useSessions(s => Object.values(s.byId).find(item => item.retainedBy.mainView > 0)?.id || '')
+      const running = useSessionStatus(s => !!s.get(session)?.running)
+      const [since] = useState(Date.now)
+      const [mode, setMode] = useState(() => {
+        try { return localStorage.getItem(NS + 'mode') === 'edge' ? 'edge' : 'full' } catch { return 'full' }
+      })
+      const [settings, setSettings] = useState(() => ({ ...defaults, ...load('options', {}) }))
+      const [open, setOpen] = useState(false)
+      const [refresh, setRefresh] = useState(0)
+      const dock = useRef(null)
+      const { pos, collapsed, handlers } = usePosition(dock, mode)
+      const { report: data, failed } = useReport(session, running, settings, since, refresh)
+      const wallet = useWallet(ctx, refresh)
+      const balance = wallet?.balance
+      const balanceText = wallet ? amount(balance) : '…'
+      const peak = data?.peak
+      const phase = !peak ? '—' : peak.offPeak ? t('谷时', 'Off-peak') : t('峰时', 'Peak')
+      const warnings = []
+      if (settings.low > 0 && balance != null && balance < settings.low) warnings.push(t('余额偏低', 'Low balance'))
+      if (settings.activeLimit > 0 && data?.active?.cost >= settings.activeLimit) warnings.push(t('本次活跃超线', 'Active limit'))
+      if (settings.dailyLimit > 0 && data?.today.cost >= settings.dailyLimit) warnings.push(t('今日超线', 'Daily limit'))
+      if (failed) warnings.push(t('统计更新失败', 'Usage update failed'))
+      if (data?.partial) warnings.push(t('日志不完整', 'Incomplete logs'))
+      const alert = warnings.join(' · ')
+      const days = balance != null && data?.dailyWalletCost > 0 ? Math.max(0, Math.floor(balance / data.dailyWalletCost)) : null
+      const forecast = days === null ? '—' : (days === 0 && balance > 0 ? '<1' : count(days)) + t(' 天', ' days')
+      function toggle() {
+        const next = mode === 'full' ? 'edge' : 'full'
+        setMode(next)
+        try { localStorage.setItem(NS + 'mode', next) } catch {}
+      }
+      const strip = mode === 'edge' && (!pos || pos.left <= 48)
+      const text = b => data ? labelCost(b, t) : failed ? '—' : '…'
+      const note = data && (data.today.unknown + data.today.plan + (data.session?.unknown || 0) + (data.session?.plan || 0)) > 0
+      const edge = button(h('span', null, alert && '⚠ ', h('b', null, balanceText), ' ', h('em', null, phase)), toggle,
+        { className: 'bd-edge', title: alert || t('展开电费坞', 'Expand billing dock'), 'aria-label': t('展开电费坞', 'Expand billing dock') + ' ' + balanceText + ' ' + phase })
+      const body = h(React.Fragment, null,
+        h('button', { className: 'bd-head', type: 'button', onClick: toggle, title: t('点击收起，拖动调整位置', 'Click to fold or drag to move') },
+          h('b', null, t('电费坞', 'Billing')), h('em', null, phase, peak && (peak.offPeak ? ' · 5×' : ' · 10×')), h('span', null, '−')),
+        h('div', { className: 'bd-wallet' },
+          h('span', null, t('DeepSeek 余额', 'DeepSeek balance')), h('strong', null, wallet?.failed ? t('不可用', 'Unavailable') : balanceText)),
+        row(t('今日估算', 'Today · est.'), text(data?.today)),
+        row(t('本会话', 'Session'), text(data?.session)),
+        row(t('本轮', 'Turn') + (data?.turn ? ' · ' + count(data.turn.calls) + t(' 次', ' calls') : ''), text(data?.turn)),
+        h('div', { className: 'bd-rule' }),
+        row(t('今日缓存命中', 'Cache hits today'), hitRate(data?.today)),
+        row(t('今日缓存节省', 'Cache savings'), data?.today.metered ? amount(data.today.saved) : '—', { title: savingHint(t) }),
+        h(SwitchClock, { peak }),
+        note && h('small', null, t('* 金额不含订阅及未计价请求', '* Estimates exclude plan and unpriced calls')),
+        alert && h('div', { className: 'bd-warn', role: 'status' }, alert),
+        h('div', { className: 'bd-foot' },
+          h('span', { title: t('按近 7 个完整自然日的 DeepSeek 账户估算', 'Based on 7 complete days of DeepSeek account usage') }, t('预计可用 ', 'Runway ') + forecast),
+          button(t('查看详情 ›', 'Details ›'), () => setOpen(true), { 'data-action': true, 'aria-haspopup': 'dialog' })))
+      return h(Text.Provider, { value: t },
+        h('div', { ref: dock, className: 'bd-dock', ...handlers, 'data-edge': mode === 'edge' ? (strip ? 'strip' : 'pill') : undefined,
+          'data-tone': peak?.offPeak ? 'valley' : 'peak', 'data-alert': !!alert, hidden: collapsed,
+          style: pos ? { left: pos.left, bottom: pos.bottom } : undefined }, mode === 'edge' ? edge : body),
+        open && h(Details, { data, failed, settings, wallet, forecast, onClose: () => setOpen(false),
+          refresh: () => setRefresh(n => n + 1), onSave: setSettings }))
     }
 
     return {
-      inject: ['slots', 'theme', 'remote', 'remote.account'],
+      inject: ['slots', 'locale', 'remote', 'remote.account'],
       apply(ctx) {
-        runtime.ctx = ctx
-        ensureStyle()
-        try {
-          ctx.slots.inject('shell.overlay', () => {
-            ctx.slots.register({ name: 'shell.overlay', id: 'billing-dock', order: 30 }, Dock)
-          })
-        } catch (e) { console.warn('[billing-dock] mount failed', e) }
+        ctx.effect(() => {
+          // v1.0 left an unowned inline stylesheet behind on hot reload.
+          document.querySelector('style[data-plugin="billing-dock"]')?.remove()
+          const style = document.createElement('link')
+          style.rel = 'stylesheet'
+          let retry, attempt = 0
+          const loadStyle = () => { style.href = '/billing/dock.css?v=2.0.0-' + ++attempt }
+          // During a local recompose the Client may arrive before the Host route.
+          style.onerror = () => { retry = setTimeout(loadStyle, Math.min(20000, 1000 * attempt)) }
+          loadStyle()
+          document.head.appendChild(style)
+          return () => { style.onerror = null; clearTimeout(retry); style.remove() }
+        })
+        ctx.slots.inject('shell.overlay', () => {
+          ctx.slots.register({ name: 'shell.overlay', id: 'billing-dock', order: 30 }, props => h(Dock, { ...props, ctx }))
+        })
       },
     }
   },

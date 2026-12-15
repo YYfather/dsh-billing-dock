@@ -1,7 +1,7 @@
 {
   "name": "@maimu/dsh-billing-dock",
-  "version": "1.0.2",
-  "description": "Floating billing dock for DSH: today cost, peak/off-peak rate and countdown, host light/dark aware. Standalone usage parser.",
+  "version": "2.0.0",
+  "description": "DSH 电费坞 · 账户余额、分模型用量、本轮与智能体开销、缓存节省、趋势和提醒",
   "type": "module",
   "main": "./index.js",
   "exports": {
@@ -11,6 +11,8 @@
   },
   "files": [
     "index.js",
+    "billing.js",
+    "usage-worker.js",
     "usage.js",
     "client.js",
     "dock.css",
@@ -42,9 +44,8 @@
     "type": "git",
     "url": "git+https://github.com/MaiMu/dsh-billing-dock.git"
   },
-  "engines": {
-    "node": ">=20"
-  },
+  "scripts": { "test": "node --test" },
+  "engines": { "node": "^22.15.0 || >=23.8.0" },
   "peerDependencies": {
     "react": ">=18"
   }

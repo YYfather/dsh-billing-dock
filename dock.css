@@ -1,82 +1,125 @@
-.bd-dock{position:fixed;left:12px;bottom:var(--bd-bottom,86px);width:246px;box-sizing:border-box;padding:11px 13px;border-radius:9px;z-index:3;pointer-events:none;font-family:var(--dsw-font-mono,ui-monospace,SFMono-Regular,Menlo,monospace);font-size:12px;line-height:1.5;letter-spacing:.02em;transition:background .25s ease,border-color .25s ease,color .25s ease,opacity .2s ease,transform .2s ease}.bd-dock[data-collapsed]{opacity:0;transform:translateY(10px);pointer-events:none}
-.bd-dock[data-theme=dark]{background:rgba(6,8,6,.92);border:1px solid rgba(216,250,0,.22);color:rgba(242,242,238,.92);box-shadow:0 10px 26px rgba(0,0,0,.5)}
-.bd-dock[data-theme=light]{background:rgba(255,255,255,.9);border:1px solid rgba(74,123,200,.26);color:#3b6fc4;box-shadow:0 8px 22px rgba(40,70,130,.13);backdrop-filter:blur(6px)}
-.bd-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:6px;font-size:12px;font-weight:700;letter-spacing:.06em;opacity:.9}
-.bd-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.bd-k{opacity:.72}
-.bd-v{font-variant-numeric:tabular-nums;font-weight:600}
-.bd-clock{font-variant-numeric:tabular-nums;font-weight:600}
-.bd-dock[data-theme=dark] .bd-clock{color:#63bf8c}
-.bd-dock[data-theme=dark][data-tone=peak] .bd-clock{color:#d8a86a}
-.bd-tag{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;margin-right:4px;border-radius:4px;font-size:10px;font-weight:700}
-.bd-dock[data-theme=dark] .bd-tag{background:rgba(216,250,0,.16);color:#d8fa00}
-.bd-dock[data-theme=dark][data-tone=peak] .bd-tag{background:#f0a13a;color:#1a1207}
-.bd-dock[data-theme=light] .bd-tag{background:rgba(74,123,200,.14);color:#3b6fc4}
-.bd-dock[data-theme=light][data-tone=peak] .bd-tag{background:rgba(224,145,54,.18);color:#b4701d}
-.bd-note{margin-top:6px;padding-top:6px;font-size:10.5px;line-height:1.5;opacity:.5;border-top:1px solid currentColor}
-.bd-dock[data-theme=dark] .bd-note{border-top-color:rgba(242,242,238,.08)}
-.bd-dock[data-theme=light] .bd-note{border-top-color:rgba(59,111,196,.16)}
-.bd-dock[data-loading=1]{opacity:.6}
-.bd-dock[data-theme=light]{background:rgba(250,252,255,.97);border:1px solid rgba(15,35,70,.30);color:#0d1f3c;box-shadow:0 8px 22px rgba(20,40,80,.18);backdrop-filter:blur(6px)}
-.bd-dock[data-theme=light] .bd-head{color:#0d1f3c;opacity:1}
-.bd-dock[data-theme=light] .bd-k{color:#33465f;opacity:1}
-.bd-dock[data-theme=light] .bd-v{color:#0a3f8f;font-weight:700}
-.bd-dock[data-theme=light] .bd-clock{color:#0a6b3d}
-.bd-dock[data-theme=light][data-tone=peak] .bd-clock{color:#a34a00}
-.bd-dock[data-theme=light] .bd-tag{background:rgba(10,63,143,.12);color:#0a3f8f}
-.bd-dock[data-theme=light][data-tone=peak] .bd-tag{background:rgba(163,74,0,.16);color:#8a3f00}
-.bd-dock[data-theme=light] .bd-note{color:#3b4a5f;opacity:1;border-top-color:rgba(15,35,70,.16)}
-/* —— 收起/展开（点击标题栏切换，状态存 localStorage） —— */
-.bd-head{display:flex;align-items:center;gap:6px;margin:-1px -2px 5px;padding:1px 2px;pointer-events:auto;cursor:pointer;user-select:none;border-radius:5px;-webkit-user-select:none}
-.bd-head:hover,.bd-head:focus-visible{opacity:1;outline:none}
-.bd-title{margin-right:auto;white-space:nowrap}
-.bd-fold-val{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap;opacity:.95}
-.bd-caret{width:9px;flex:none;text-align:center;font-size:10px;line-height:1;opacity:.5}
-.bd-dock[data-folded="1"]{width:auto;max-width:calc(100vw - 24px);padding:7px 10px}
-.bd-dock[data-folded="1"] .bd-head{margin-bottom:0}
-.bd-dock[data-folded="1"] .bd-row,.bd-dock[data-folded="1"] .bd-note{display:none}
-.bd-toggle{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;margin:-4px -5px -4px 2px;border:0;padding:0;background:transparent;color:inherit;font:inherit;border-radius:6px;opacity:.6;pointer-events:auto;cursor:pointer;transition:background .18s ease,opacity .18s ease}
-.bd-toggle:hover,.bd-toggle:focus-visible{opacity:1;background:rgba(128,128,128,.2);outline:none}
-.bd-dock{z-index:9990}
-.bd-dock[data-folded="1"]{pointer-events:auto;cursor:pointer}
-/* —— 三档：full / mini / edge —— */
-.bd-dock[data-mode="mini"]{width:auto;max-width:calc(100vw - 24px);padding:7px 10px;pointer-events:auto;cursor:pointer}
-.bd-dock[data-mode="mini"] .bd-head{margin-bottom:0}
-.bd-dock[data-mode="mini"] .bd-row,.bd-dock[data-mode="mini"] .bd-note{display:none}
-.bd-dock[data-mode="full"] .bd-edge,.bd-dock[data-mode="mini"] .bd-edge{display:none}
-.bd-dock[data-mode="edge"]{left:0;width:26px;min-height:66px;padding:9px 0;border-radius:0 8px 8px 0;pointer-events:auto;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.bd-dock[data-mode="edge"] .bd-head,.bd-dock[data-mode="edge"] .bd-row,.bd-dock[data-mode="edge"] .bd-note{display:none}
-.bd-edge{writing-mode:vertical-rl;text-orientation:mixed;display:inline-flex;align-items:center;gap:5px;font-size:11px;letter-spacing:.06em}
-.bd-edge-mark{font-weight:700;opacity:.85}
-.bd-edge-val{font-variant-numeric:tabular-nums;opacity:.72}
-/* —— 切换手感：大按钮 + 宽度/位置/高度过渡 —— */
-.bd-toggle{flex:none;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;margin:-5px -7px -5px 4px;border:1px solid rgba(128,128,128,.42);padding:0;background:rgba(128,128,128,.14);color:inherit;font:inherit;font-size:12px;font-weight:700;line-height:1;border-radius:8px;pointer-events:auto;cursor:pointer;transition:background .18s ease,border-color .18s ease,transform .12s ease}
-.bd-toggle:hover,.bd-toggle:focus-visible{background:rgba(128,128,128,.3);border-color:rgba(128,128,128,.62);outline:none}
-.bd-toggle:active{transform:scale(.94)}
-.bd-dock{overflow:hidden;transition:max-width .22s ease,left .22s ease,border-radius .22s ease,padding .22s ease,background .25s ease,border-color .25s ease,color .25s ease,opacity .2s ease,transform .2s ease}
-.bd-body{max-height:160px;opacity:1;transition:max-height .22s ease,opacity .16s ease;overflow:hidden}
-.bd-head{max-height:40px;transition:max-height .2s ease,opacity .2s ease}
-.bd-dock[data-mode="full"]{max-width:246px}
-.bd-dock[data-mode="mini"]{max-width:186px;padding:7px 10px;pointer-events:auto;cursor:pointer}
-.bd-dock[data-mode="mini"] .bd-head{margin-bottom:0}
-.bd-dock[data-mode="mini"] .bd-body{max-height:0;opacity:0}
-.bd-dock[data-mode="mini"] .bd-k{display:none}
-.bd-dock[data-mode="edge"]{left:0;max-width:26px;min-height:66px;padding:9px 0;border-radius:0 8px 8px 0;pointer-events:auto;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.bd-dock[data-mode="edge"] .bd-head{max-height:0;opacity:0;margin:0;padding:0;overflow:hidden;pointer-events:none}
-.bd-dock[data-mode="edge"] .bd-body{max-height:0;opacity:0}
-.bd-toggle{width:auto;min-width:46px;height:26px;margin:-4px -6px -4px 6px;padding:0 9px;font-size:11px;letter-spacing:.06em;white-space:nowrap}
-.bd-head{cursor:default}
-.bd-edge-open{writing-mode:horizontal-tb;font-size:10px;line-height:1;opacity:.62}
-/* —— 三形态选择器（▤ 完整 / ▬ 胶囊 / ▮ 贴边）—— */
-.bd-modes{flex:none;display:inline-flex;align-items:center;gap:2px;margin:-4px -6px -4px 6px;padding:2px;border:1px solid rgba(128,128,128,.26);border-radius:9px;background:rgba(128,128,128,.08);pointer-events:auto}
-.bd-mode{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;padding:0;border:0;border-radius:6px;background:transparent;color:inherit;font:inherit;font-size:11px;line-height:1;opacity:.5;pointer-events:auto;cursor:pointer;transition:background .16s ease,opacity .16s ease}
-.bd-mode:hover{opacity:.85;background:rgba(128,128,128,.2)}
-.bd-mode[data-active="true"]{opacity:1;background:rgba(128,128,128,.34);box-shadow:inset 0 0 0 1px rgba(128,128,128,.36)}
-.bd-dock[data-mode="mini"]{max-width:212px}
-/* 紧凑版 */
-.bd-dock[data-mode="mini"]{max-width:172px;padding:6px 9px}
-.bd-dock[data-mode="mini"] .bd-title{display:none}
-.bd-modes{gap:2px;margin:-3px -5px -3px 5px;padding:0}
-.bd-mode{width:17px;height:17px;font-size:9px;border-radius:4px;opacity:.45}
-.bd-mode[data-active="true"]{background:rgba(128,128,128,.3);box-shadow:none}
+/* Shared surface tokens follow the active DSH theme, including custom themes. */
+.bd-dock, .bd-dialog {
+  --bd-bg: var(--dsw-alias-bg-overlay, Canvas);
+  --bd-inset: var(--dsw-alias-bg-layer-2, Canvas);
+  --bd-ink: var(--dsw-alias-label-primary, CanvasText);
+  --bd-dim: var(--dsw-alias-label-secondary, GrayText);
+  --bd-accent: var(--dsw-alias-brand-primary, LinkText);
+  --bd-line: var(--dsw-alias-border-l1, ButtonBorder);
+  --bd-hot: var(--dsw-alias-state-warn-primary, MarkText);
+  --bd-cool: var(--dsw-alias-state-success-primary, LinkText);
+  --bd-tint: color-mix(in srgb, var(--bd-accent) 10%, var(--bd-bg));
+  --bd-shadow: color-mix(in srgb, var(--bd-ink) 13%, transparent);
+  background: var(--bd-bg); color: var(--bd-ink); border: 1px solid var(--bd-line);
+  box-shadow: 0 8px 30px var(--bd-shadow); pointer-events: auto;
+  text-align: left; letter-spacing: normal; font-variant-numeric: tabular-nums;
+}
+:is(.bd-dock,.bd-dialog), :is(.bd-dock,.bd-dialog) * { box-sizing: border-box }
+:is(.bd-dock,.bd-dialog) button {
+  cursor: pointer; font: inherit; color: inherit; border: 0; margin: 0; padding: 0;
+  background: transparent; border-radius: 6px; appearance: none;
+}
+:is(.bd-dock,.bd-dialog) button:focus-visible, .bd-dialog :is(select,input):focus-visible {
+  outline: 2px solid var(--bd-accent); outline-offset: 1px;
+}
+:is(.bd-dock,.bd-dialog) .bd-row, .bd-wallet, .bd-foot, .bd-dialog .bd-between, .bd-dialog footer {
+  display: flex; gap: 8px; justify-content: space-between; align-items: center;
+}
+:is(.bd-dock,.bd-dialog) .bd-row > span, .bd-dialog :is(.bd-muted,small,footer), .bd-dock :is(small,.bd-foot) { color: var(--bd-dim) }
+:is(.bd-dock,.bd-dialog) .bd-warn { color: var(--bd-hot); font-weight: 600 }
+.bd-dock {
+  position: fixed; left: 12px; bottom: min(var(--bd-max-bottom, 100vh), var(--bd-bottom, 86px));
+  width: min(246px, calc(100vw - 16px)); z-index: 30; border-radius: 12px; padding: 10px 13px;
+  max-height: calc(100dvh - 48px); overflow: auto; scrollbar-width: thin;
+  font: 12px/1.5 "Times New Roman","SimSun","宋体",serif; font-variant-numeric: tabular-nums;
+  user-select: none; cursor: grab; touch-action: none; --bd-tone: var(--bd-hot);
+}
+.bd-dock[hidden] { display: none }
+.bd-dock[data-tone=valley] { --bd-tone: var(--bd-cool) }
+.bd-dock[data-alert=true] { border-color: var(--bd-hot) }
+.bd-dock .bd-head { display: flex; width: 100%; align-items: center; gap: 7px; font-size: 13px; padding: 2px 0 }
+.bd-dock .bd-head > b { margin-right: auto; font-weight: 800 }
+.bd-head > span { color: var(--bd-dim); width: 16px; font: 16px/1 sans-serif }
+.bd-head:hover > span { background: var(--bd-inset); border-radius: 4px }
+.bd-dock em { font-style: normal; font-weight: 800; color: var(--bd-tone); white-space: nowrap }
+.bd-dock .bd-head em { font-size: 11px; background: color-mix(in srgb, var(--bd-tone) 11%, transparent); padding: 2px 6px; border-radius: 6px }
+.bd-dock .bd-wallet { margin: 6px 0; padding-bottom: 7px; border-bottom: 1px solid var(--bd-line) }
+.bd-wallet strong { font-size: 20px; font-weight: 800; color: var(--bd-accent); overflow-wrap: anywhere }
+.bd-dock .bd-row { min-height: 21px }
+.bd-dock .bd-row strong { font-size: 13px; font-weight: 800 }
+.bd-dock .bd-switch strong { color: var(--bd-tone); letter-spacing: .04em }
+.bd-dock .bd-rule { margin: 6px 0; border-top: 1px solid var(--bd-line) }
+.bd-dock small, .bd-dock .bd-warn { display: block; font-size: 11px; margin-top: 4px }
+.bd-dock .bd-foot { border-top: 1px solid var(--bd-line); margin-top: 7px; padding-top: 6px; font-size: 12px }
+.bd-dock .bd-foot button { color: var(--bd-accent); padding: 3px 6px; font-weight: bold }
+.bd-dock .bd-foot button:hover { background: var(--bd-tint) }
+.bd-dock[data-edge] { padding: 0; width: auto; overflow: visible; font-size: 13px; border-radius: 20px; max-width: calc(100vw - 6px) }
+.bd-dock .bd-edge { padding: 6px 12px; white-space: nowrap; font-weight: bold }
+.bd-edge b { font-weight: 900; color: var(--bd-accent); -webkit-text-stroke: .2px currentColor }
+.bd-dock[data-alert=true] .bd-edge b { color: var(--bd-hot) }
+.bd-dock[data-edge=strip] { left: 0; width: 28px; height: 124px; border-radius: 0 9px 9px 0 }
+.bd-dock[data-edge=strip] .bd-edge { position: relative; width: 100%; height: 100%; padding: 0; font-size: 12px }
+.bd-dock[data-edge=strip] .bd-edge > span { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(90deg) }
 
+/* Native dialog owns focus containment and the modal top layer. */
+.bd-dialog {
+  margin: auto; padding: 0; width: min(680px, calc(100vw - 28px)); border-radius: 18px;
+  max-height: calc(100dvh - 80px); height: min(680px, calc(100dvh - 80px)); overflow: hidden;
+  font: inherit; font-size: 13px; line-height: 1.5; font-variant-numeric: tabular-nums;
+}
+.bd-dialog[open] { display: flex; flex-direction: column }
+.bd-dialog::backdrop { background: color-mix(in srgb, var(--dsw-alias-label-primary, CanvasText) 18%, transparent) }
+.bd-dialog .bd-top { padding: 16px 20px 9px }
+.bd-dialog h2 { font: inherit; font-size: 18px; font-weight: 650; margin: 0 }
+.bd-dialog h3 { font: inherit; font-size: 14px; font-weight: 650; margin: 20px 0 10px }
+.bd-dialog .bd-between h3, .bd-dialog .bd-content > h3:first-child, .bd-dialog form > h3:first-child { margin: 0 }
+.bd-dialog .bd-top > div, .bd-dialog nav, .bd-dialog .bd-segment { display: flex; align-items: center; gap: 4px }
+.bd-dialog button { padding: 5px 10px; color: var(--bd-dim); white-space: nowrap }
+.bd-dialog button:hover, .bd-dialog button[aria-pressed=true] { background: var(--bd-tint); color: var(--bd-accent) }
+.bd-dialog button.bd-close { font-size: 21px; line-height: 22px }
+.bd-dialog nav { border-bottom: 1px solid var(--bd-line); padding: 0 20px; overflow-x: auto; flex-shrink: 0 }
+.bd-dialog nav button { border-radius: 0; padding: 9px 12px; font-weight: 550; border-bottom: 2px solid transparent }
+.bd-dialog nav button[aria-pressed=true] { background: transparent; border-bottom-color: var(--bd-accent) }
+.bd-dialog .bd-content { overflow-y: auto; overscroll-behavior: contain; padding: 16px 22px 22px; flex: 1; scrollbar-width: thin }
+.bd-dialog .bd-content progress { width: 100%; accent-color: var(--bd-accent) }
+.bd-dialog .bd-segment { padding: 3px; background: var(--bd-inset); border-radius: 9px; font-size: 12px; gap: 0 }
+.bd-dialog .bd-segment button[aria-pressed=true] { background: var(--bd-bg); box-shadow: 0 1px 3px var(--bd-shadow); font-weight: 600 }
+.bd-dialog .bd-metrics, .bd-dialog .bd-inputs { margin: 14px 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px }
+.bd-dialog .bd-metrics .bd-row { padding: 12px; background: var(--bd-inset); display: grid; gap: 4px; border-radius: 10px; font-size: 12px }
+.bd-dialog .bd-metrics .bd-row:first-child { background: var(--bd-tint) }
+.bd-dialog .bd-metrics strong { font-size: 18px; font-weight: 650; overflow-wrap: anywhere }
+.bd-dialog .bd-metrics .bd-row:first-child strong { color: var(--bd-accent) }
+.bd-dialog .bd-chart { padding: 14px; border-radius: 12px; border: 1px solid var(--bd-line) }
+.bd-dialog .bd-bars { display: flex; margin: 16px 0 6px; height: 100px; border-bottom: 1px solid var(--bd-line); align-items: stretch }
+.bd-dialog .bd-bars button { flex: 1; padding: 0; border-radius: 4px 4px 0 0; display: flex; justify-content: center; align-items: flex-end }
+.bd-dialog .bd-bars button span { width: 72%; max-width: 32px; min-height: 2px; background: color-mix(in srgb, var(--bd-cool) 48%, transparent); border-radius: 4px 4px 0 0 }
+.bd-dialog .bd-bars button[aria-pressed=true] span { background: var(--bd-cool) }
+.bd-dialog .bd-detail-line { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; margin-top: 10px; color: var(--bd-dim) }
+.bd-dialog .bd-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 9px 24px; margin: 14px 0; padding: 12px; border-radius: 10px; border: 1px solid var(--bd-line) }
+.bd-dialog .bd-scroll { overflow-x: auto; overscroll-behavior: contain }
+.bd-dialog table { width: 100%; border-collapse: collapse; font: inherit; font-size: 12px }
+.bd-dialog th, .bd-dialog td { text-align: right; white-space: nowrap; border-bottom: 1px solid var(--bd-line); padding: 9px 7px }
+.bd-dialog th:first-child, .bd-dialog td:first-child { text-align: left; white-space: normal; overflow-wrap: anywhere; min-width: 125px }
+.bd-dialog th { font-weight: 500; color: var(--bd-dim) }
+.bd-dialog td:last-child { font-weight: 600 }
+.bd-dialog small { display: block; font-size: 11px; font-weight: 400; margin-top: 2px }
+.bd-dialog .bd-muted { font-size: 12px }
+.bd-dialog .bd-field { display: grid; gap: 4px; min-width: 0; font-size: 12px; color: var(--bd-dim); margin-bottom: 8px; flex: 1 }
+.bd-dialog :is(select,input) { font: inherit; color: var(--bd-ink); padding: 6px 8px; border-radius: 7px; border: 1px solid var(--bd-line); min-width: 0; max-width: 100%; background: var(--bd-bg) }
+.bd-dialog :is(input:read-only,select:disabled) { background: var(--bd-inset); color: var(--bd-dim) }
+.bd-dialog fieldset { min-width: 0; margin: 10px 0; padding: 12px; border: 1px solid var(--bd-line); border-radius: 10px }
+.bd-dialog legend { font-size: 12px; padding: 0 5px; color: var(--bd-dim) }
+.bd-dialog .bd-price-line { display: grid; align-items: center; grid-template-columns: minmax(40px,auto) repeat(3,minmax(0,1fr)); gap: 8px; margin-top: 8px }
+.bd-dialog .bd-save { position: sticky; bottom: -22px; padding: 12px 0; background: var(--bd-bg); border-top: 1px solid var(--bd-line) }
+.bd-dialog button.bd-primary { background: var(--bd-accent); color: var(--bd-bg); padding: 7px 16px; font-weight: 600 }
+.bd-dialog footer { font-size: 11px; flex-wrap: wrap; border-top: 1px solid var(--bd-line); padding: 10px 22px }
+@media (max-width: 540px) {
+  .bd-dialog .bd-content { padding: 12px }
+  .bd-dialog nav, .bd-dialog .bd-top, .bd-dialog footer { padding-inline: 12px }
+  .bd-dialog nav button { padding-inline: 7px }
+  .bd-dialog .bd-metrics, .bd-dialog .bd-inputs { grid-template-columns: 1fr 1fr }
+  .bd-dialog .bd-facts { grid-template-columns: 1fr }
+  .bd-dialog .bd-price-line { gap: 3px }
+  .bd-dialog .bd-save { bottom: -12px }
+  .bd-dialog .bd-chart { padding: 8px }
+}
